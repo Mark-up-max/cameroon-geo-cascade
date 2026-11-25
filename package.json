@@ -1,0 +1,60 @@
+{
+  "name": "cameroon-geo-cascade",
+  "version": "1.0.0",
+  "description": "Base de données administrative et composant de sélection en cascade pour le Cameroun (Régions, Départements, Arrondissements, Communes).",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "require": "./dist/react/index.cjs"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "node --test",
+    "lint": "eslint ."
+  },
+  "keywords": [
+    "cameroon",
+    "cameroun",
+    "regions",
+    "departements",
+    "arrondissements",
+    "communes",
+    "geography",
+    "cascade-select",
+    "react",
+    "typescript"
+  ],
+  "author": "Mark William Enguene Mbala <markmbala027@gmail.com> (https://github.com/Mark-up-max)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mark-up-max/cameroon-geo-cascade.git"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "tsup": "^8.3.6",
+    "typescript": "^5.7.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}
