@@ -1,29 +1,40 @@
 {
   "name": "cameroon-geo-cascade",
-  "version": "1.0.0",
-  "description": "Base de données administrative et composant de sélection en cascade pour le Cameroun (Régions, Départements, Arrondissements, Communes).",
-  "main": "./dist/index.cjs",
-  "module": "./dist/index.js",
+  "version": "1.1.0",
+  "description": "Référentiel administratif complet du Cameroun (10 régions, 58 départements, 360 arrondissements, 360 communes, 14 communautés urbaines) et composant React de sélection en cascade.",
+  "main": "./dist/index.js",
+  "module": "./dist/index.mjs",
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.js"
     },
     "./react": {
       "types": "./dist/react/index.d.ts",
-      "import": "./dist/react/index.js",
-      "require": "./dist/react/index.cjs"
+      "import": "./dist/react/index.mjs",
+      "require": "./dist/react/index.js"
     }
   },
   "files": [
     "dist"
   ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "build": "tsup",
-    "test": "node --test",
-    "lint": "eslint ."
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test",
+    "map:build": "npm run build && node scripts/build-map.mjs",
+    "demo:build": "node scripts/build-demo.mjs",
+    "demo:serve": "node scripts/serve-demo.mjs",
+    "demo:capture": "node scripts/capture-demo.mjs",
+    "assets": "npm run map:build && npm run demo:build && npm run demo:capture",
+    "prepublishOnly": "npm run typecheck && npm test"
   },
   "keywords": [
     "cameroon",
@@ -46,6 +57,13 @@
   "devDependencies": {
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.3.0",
+    "gifenc": "^1.0.3",
+    "playwright": "^1.65.1",
+    "pngjs": "^7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^3.4.19",
     "tsup": "^8.3.6",
     "typescript": "^5.7.0"
   },
